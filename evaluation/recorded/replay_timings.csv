@@ -1,0 +1,6 @@
+variant,ms_per_frame
+pretrained,64.1
+distilled,56.2
+joint_only,63.1
+assign_only,76.0
+joint,76.7

@@ -1,0 +1,1457 @@
+[
+  {
+    "clip": 7,
+    "side": "L",
+    "frames": 579,
+    "time_s": 58.18,
+    "fps": 9.95,
+    "peak_pss_mib": 359.4,
+    "shown": 491,
+    "visibility_pct": 84.8,
+    "hits": {
+      "Before": 5,
+      "Hand L": 5,
+      "Separated": 0,
+      "End": 0
+    },
+    "gaps": [
+      [
+        4.1,
+        4.67,
+        18
+      ],
+      [
+        11.97,
+        12.23,
+        9
+      ],
+      [
+        13.6,
+        15.6,
+        61
+      ]
+    ],
+    "checks": [
+      {
+        "phase": "Before",
+        "frame": 20,
+        "time_s": 0.666667,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          86.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 40,
+        "time_s": 1.333333,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          86.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 60,
+        "time_s": 2.0,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 80,
+        "time_s": 2.666667,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          86.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 100,
+        "time_s": 3.333333,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 150,
+        "time_s": 5.0,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 156,
+        "time_s": 5.2,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 162,
+        "time_s": 5.4,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 168,
+        "time_s": 5.6,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 174,
+        "time_s": 5.833333,
+        "target": [
+          74,
+          38,
+          128,
+          136
+        ],
+        "center": [
+          101.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Separated",
+        "frame": 378,
+        "time_s": 12.633333,
+        "target": [
+          184,
+          40,
+          239,
+          136
+        ],
+        "center": [
+          116.5,
+          81.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Separated",
+        "frame": 384,
+        "time_s": 12.833333,
+        "target": [
+          184,
+          40,
+          239,
+          136
+        ],
+        "center": [
+          116.5,
+          81.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Separated",
+        "frame": 390,
+        "time_s": 13.033333,
+        "target": [
+          184,
+          40,
+          239,
+          136
+        ],
+        "center": [
+          116.5,
+          81.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Separated",
+        "frame": 396,
+        "time_s": 13.233333,
+        "target": [
+          184,
+          40,
+          239,
+          136
+        ],
+        "center": [
+          116.5,
+          81.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Separated",
+        "frame": 402,
+        "time_s": 13.433333,
+        "target": [
+          184,
+          40,
+          239,
+          136
+        ],
+        "center": [
+          116.5,
+          81.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 550,
+        "time_s": 18.366667,
+        "target": [
+          187,
+          40,
+          241,
+          136
+        ],
+        "center": [
+          106.5,
+          88.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 557,
+        "time_s": 18.6,
+        "target": [
+          187,
+          40,
+          241,
+          136
+        ],
+        "center": [
+          106.5,
+          88.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 564,
+        "time_s": 18.833333,
+        "target": [
+          187,
+          40,
+          241,
+          136
+        ],
+        "center": [
+          106.5,
+          88.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 571,
+        "time_s": 19.066667,
+        "target": [
+          187,
+          40,
+          241,
+          136
+        ],
+        "center": [
+          106.5,
+          88.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 578,
+        "time_s": 19.3,
+        "target": [
+          187,
+          40,
+          241,
+          136
+        ],
+        "center": [
+          106.5,
+          88.5
+        ],
+        "result": "other"
+      }
+    ]
+  },
+  {
+    "clip": 7,
+    "side": "R",
+    "frames": 579,
+    "time_s": 56.15,
+    "fps": 10.31,
+    "peak_pss_mib": 358.3,
+    "shown": 358,
+    "visibility_pct": 61.8,
+    "hits": {
+      "Before": 5,
+      "Hand R": 5,
+      "Separated": 0,
+      "End": 5
+    },
+    "gaps": [
+      [
+        6.2,
+        7.83,
+        50
+      ],
+      [
+        9.83,
+        14.83,
+        151
+      ],
+      [
+        14.93,
+        15.57,
+        20
+      ]
+    ],
+    "checks": [
+      {
+        "phase": "Before",
+        "frame": 20,
+        "time_s": 0.666667,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 40,
+        "time_s": 1.333333,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 60,
+        "time_s": 2.0,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 80,
+        "time_s": 2.666667,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 100,
+        "time_s": 3.333333,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 240,
+        "time_s": 8.033333,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 245,
+        "time_s": 8.2,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 250,
+        "time_s": 8.366667,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 255,
+        "time_s": 8.533333,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 260,
+        "time_s": 8.7,
+        "target": [
+          187,
+          40,
+          240,
+          136
+        ],
+        "center": [
+          214.0,
+          88.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Separated",
+        "frame": 378,
+        "time_s": 12.633333,
+        "target": [
+          94,
+          42,
+          138,
+          120
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "Separated",
+        "frame": 384,
+        "time_s": 12.833333,
+        "target": [
+          94,
+          42,
+          138,
+          120
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "Separated",
+        "frame": 390,
+        "time_s": 13.033333,
+        "target": [
+          94,
+          42,
+          138,
+          120
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "Separated",
+        "frame": 396,
+        "time_s": 13.233333,
+        "target": [
+          94,
+          42,
+          138,
+          120
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "Separated",
+        "frame": 402,
+        "time_s": 13.433333,
+        "target": [
+          94,
+          42,
+          138,
+          120
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "End",
+        "frame": 550,
+        "time_s": 18.366667,
+        "target": [
+          80,
+          38,
+          134,
+          136
+        ],
+        "center": [
+          106.5,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "End",
+        "frame": 557,
+        "time_s": 18.6,
+        "target": [
+          80,
+          38,
+          134,
+          136
+        ],
+        "center": [
+          106.5,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "End",
+        "frame": 564,
+        "time_s": 18.833333,
+        "target": [
+          80,
+          38,
+          134,
+          136
+        ],
+        "center": [
+          106.5,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "End",
+        "frame": 571,
+        "time_s": 19.066667,
+        "target": [
+          80,
+          38,
+          134,
+          136
+        ],
+        "center": [
+          106.5,
+          87.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "End",
+        "frame": 578,
+        "time_s": 19.3,
+        "target": [
+          80,
+          38,
+          134,
+          136
+        ],
+        "center": [
+          106.5,
+          87.5
+        ],
+        "result": "hit"
+      }
+    ]
+  },
+  {
+    "clip": 8,
+    "side": "L",
+    "frames": 765,
+    "time_s": 69.33,
+    "fps": 11.03,
+    "peak_pss_mib": 362.3,
+    "shown": 431,
+    "visibility_pct": 56.3,
+    "hits": {
+      "Before": 5,
+      "Separated": 5,
+      "Hand L": 0,
+      "End": 5
+    },
+    "gaps": [
+      [
+        4.13,
+        4.17,
+        2
+      ],
+      [
+        4.27,
+        4.3,
+        2
+      ],
+      [
+        5.4,
+        8.13,
+        82
+      ],
+      [
+        8.2,
+        8.2,
+        1
+      ],
+      [
+        11.73,
+        11.73,
+        1
+      ],
+      [
+        11.8,
+        11.83,
+        2
+      ],
+      [
+        11.9,
+        11.9,
+        1
+      ],
+      [
+        11.97,
+        12.03,
+        3
+      ],
+      [
+        12.1,
+        12.4,
+        10
+      ],
+      [
+        12.7,
+        13.1,
+        13
+      ],
+      [
+        13.17,
+        13.2,
+        2
+      ],
+      [
+        13.27,
+        13.27,
+        1
+      ],
+      [
+        13.4,
+        19.13,
+        173
+      ],
+      [
+        19.2,
+        19.3,
+        4
+      ],
+      [
+        19.47,
+        19.47,
+        1
+      ],
+      [
+        19.73,
+        20.9,
+        36
+      ]
+    ],
+    "checks": [
+      {
+        "phase": "Before",
+        "frame": 15,
+        "time_s": 0.5,
+        "target": [
+          80,
+          25,
+          122,
+          134
+        ],
+        "center": [
+          101.0,
+          80.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 35,
+        "time_s": 1.166667,
+        "target": [
+          80,
+          25,
+          122,
+          134
+        ],
+        "center": [
+          101.0,
+          80.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 55,
+        "time_s": 1.833333,
+        "target": [
+          80,
+          25,
+          122,
+          134
+        ],
+        "center": [
+          101.0,
+          80.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 75,
+        "time_s": 2.5,
+        "target": [
+          80,
+          25,
+          122,
+          134
+        ],
+        "center": [
+          101.0,
+          80.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 95,
+        "time_s": 3.166667,
+        "target": [
+          80,
+          25,
+          122,
+          134
+        ],
+        "center": [
+          101.0,
+          80.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Separated",
+        "frame": 270,
+        "time_s": 9.033333,
+        "target": [
+          187,
+          34,
+          222,
+          119
+        ],
+        "center": [
+          207.5,
+          76.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Separated",
+        "frame": 276,
+        "time_s": 9.233333,
+        "target": [
+          187,
+          34,
+          222,
+          119
+        ],
+        "center": [
+          207.5,
+          76.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Separated",
+        "frame": 282,
+        "time_s": 9.433333,
+        "target": [
+          187,
+          34,
+          222,
+          119
+        ],
+        "center": [
+          207.5,
+          76.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Separated",
+        "frame": 288,
+        "time_s": 9.633333,
+        "target": [
+          187,
+          34,
+          222,
+          119
+        ],
+        "center": [
+          207.5,
+          76.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Separated",
+        "frame": 294,
+        "time_s": 9.833333,
+        "target": [
+          187,
+          34,
+          222,
+          119
+        ],
+        "center": [
+          207.5,
+          76.0
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 508,
+        "time_s": 16.966667,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 514,
+        "time_s": 17.166667,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 520,
+        "time_s": 17.366667,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 526,
+        "time_s": 17.566667,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "Hand L",
+        "frame": 532,
+        "time_s": 17.766667,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": null,
+        "result": "hidden"
+      },
+      {
+        "phase": "End",
+        "frame": 736,
+        "time_s": 24.566667,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": [
+          212.0,
+          79.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "End",
+        "frame": 743,
+        "time_s": 24.8,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": [
+          212.0,
+          79.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "End",
+        "frame": 750,
+        "time_s": 25.033333,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": [
+          212.0,
+          79.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "End",
+        "frame": 757,
+        "time_s": 25.266667,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": [
+          212.0,
+          79.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "End",
+        "frame": 764,
+        "time_s": 25.5,
+        "target": [
+          188,
+          29,
+          229,
+          130
+        ],
+        "center": [
+          212.0,
+          79.5
+        ],
+        "result": "hit"
+      }
+    ]
+  },
+  {
+    "clip": 8,
+    "side": "R",
+    "frames": 765,
+    "time_s": 72.67,
+    "fps": 10.53,
+    "peak_pss_mib": 378.3,
+    "shown": 701,
+    "visibility_pct": 91.6,
+    "hits": {
+      "Before": 5,
+      "Separated": 0,
+      "Hand R": 0,
+      "End": 0
+    },
+    "gaps": [
+      [
+        8.2,
+        8.2,
+        1
+      ],
+      [
+        8.3,
+        8.3,
+        1
+      ],
+      [
+        14.67,
+        16.7,
+        62
+      ]
+    ],
+    "checks": [
+      {
+        "phase": "Before",
+        "frame": 15,
+        "time_s": 0.5,
+        "target": [
+          191,
+          27,
+          234,
+          133
+        ],
+        "center": [
+          213.5,
+          80.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 35,
+        "time_s": 1.166667,
+        "target": [
+          191,
+          27,
+          234,
+          133
+        ],
+        "center": [
+          213.5,
+          81.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 55,
+        "time_s": 1.833333,
+        "target": [
+          191,
+          27,
+          234,
+          133
+        ],
+        "center": [
+          214.5,
+          80.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 75,
+        "time_s": 2.5,
+        "target": [
+          191,
+          27,
+          234,
+          133
+        ],
+        "center": [
+          214.5,
+          80.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Before",
+        "frame": 95,
+        "time_s": 3.166667,
+        "target": [
+          191,
+          27,
+          234,
+          133
+        ],
+        "center": [
+          214.5,
+          80.5
+        ],
+        "result": "hit"
+      },
+      {
+        "phase": "Separated",
+        "frame": 270,
+        "time_s": 9.033333,
+        "target": [
+          94,
+          18,
+          135,
+          123
+        ],
+        "center": [
+          205.5,
+          78.0
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Separated",
+        "frame": 276,
+        "time_s": 9.233333,
+        "target": [
+          86,
+          20,
+          127,
+          126
+        ],
+        "center": [
+          205.5,
+          78.0
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Separated",
+        "frame": 282,
+        "time_s": 9.433333,
+        "target": [
+          85,
+          23,
+          126,
+          128
+        ],
+        "center": [
+          205.5,
+          78.0
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Separated",
+        "frame": 288,
+        "time_s": 9.633333,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          205.5,
+          78.0
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Separated",
+        "frame": 294,
+        "time_s": 9.833333,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          205.5,
+          78.0
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 604,
+        "time_s": 20.166667,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          214.5,
+          80.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 610,
+        "time_s": 20.366667,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          214.5,
+          80.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 616,
+        "time_s": 20.566667,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          214.5,
+          81.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 622,
+        "time_s": 20.766667,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          214.5,
+          81.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "Hand R",
+        "frame": 628,
+        "time_s": 20.966667,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          209.5,
+          80.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 736,
+        "time_s": 24.566667,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          208.5,
+          80.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 743,
+        "time_s": 24.8,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          208.5,
+          80.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 750,
+        "time_s": 25.033333,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          208.5,
+          80.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 757,
+        "time_s": 25.266667,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          209.5,
+          80.5
+        ],
+        "result": "other"
+      },
+      {
+        "phase": "End",
+        "frame": 764,
+        "time_s": 25.5,
+        "target": [
+          85,
+          26,
+          126,
+          131
+        ],
+        "center": [
+          209.5,
+          80.5
+        ],
+        "result": "other"
+      }
+    ]
+  }
+]

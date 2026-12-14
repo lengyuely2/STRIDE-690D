@@ -1,0 +1,44 @@
+# Third-party checkouts, virtual environments and generated experiment data
+/EdgeTAM/
+/sam2/
+/env/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+/cache/
+/data/
+/frames/
+/results/
+/distill_logs/
+/logs/
+/clips.txt
+*.log
+slurm-*.out
+
+# Only include explicitly selected models and published demo videos
+*.pt
+*.pth
+*.ckpt
+!/models/edgetam.pt
+!/models/edgetam_distilled.pt
+*.mp4
+*.mov
+*.MOV
+*.zip
+*.tar
+*.tar.gz
+
+# Local settings and build products
+.vscode/
+.idea/
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+*.keystore
+*.jks
+*.apk
+*.idsig
+local.properties
