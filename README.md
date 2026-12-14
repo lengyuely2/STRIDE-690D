@@ -1,10 +1,10 @@
-# STRIDE · Tracking look-alike objects on Android
+# STRIDE · Spatial-aware tracking of identical objects
 
 **University of Massachusetts Amherst · ECE 690D · Group 4**
 
 Prasanna Sridhar, Vijay Rayavarapu and Yan Liu
 
-A user selects an object once. When a second object covers it or crosses its path, can the tracker follow the original selection? STRIDE pairs a distilled EdgeTAM model with an Android tracker that checks both a local landmark and the outline of the whole object.
+Click an object on the PC or draw a box around it on an Android tablet. STRIDE follows the selected object when a look-alike crosses its path. The challenge is keeping track of the original object when the two swap places.
 
 | Select the left package | Hide the box during overlap | Recover the selected package |
 | :---: | :---: | :---: |
@@ -16,7 +16,7 @@ In the pepper video, watch **11–16 seconds**. The can that starts on the left 
 
 ## Check the results in under a minute
 
-The main branch contains the Python tracker, both checkpoints, the Android application, the exported graphs, sample videos and evaluation records. A standard Git clone is sufficient. Python 3.9+ can check the included results without a GPU, tablet or Python packages.
+Use Python 3.9+ to check the recorded results. This step needs no GPU, tablet or third-party packages.
 
 ```sh
 git clone https://github.com/lengyuely2/STRIDE-690D.git
@@ -28,20 +28,35 @@ The script checks file hashes, recalculates localization hits from recorded pred
 
 ## How the system works
 
-| Component | What we implemented |
-| --- | --- |
-| [Teacher and student](make_pseudo_labels.py) | SAM 2.1 Hiera-L tracks each object separately offline. We merge the masks, keep in-view occlusions and use these labels to fine-tune EdgeTAM. Both the published and distilled student weights are in [models](models/). |
-| [Desktop tracker](run_tracker.py) | Our optional two-object mode finds a look-alike by multi-scale matching, constrains mask overlap and uses separate Kalman predictions to assign identities. The loader decodes frames on demand and discards stale tracking state. |
-| [Tablet tracker](android/src/edu/umass/focuslocal/WholeObjectTracker.java) | A box prompt initializes the student mask. Our code chooses a landmark inside it, associates the target and a competing landmark, and checks the whole shape before drawing. A weak match hides the overlay. GrabCut refines accepted outlines. |
-| [Mobile deployment](android/) | We export the student to ONNX and check it against PyTorch. Java runs inference and tracking locally. Camera2 supplies live frames, and Android media APIs decode and export saved video. |
+**Joint tracking** gives each object a Kalman filter. The PC tracker uses their predicted motion to decide which mask belongs to the selected target.
 
-The tablet demo uses **Whole object** mode. It runs the student and the Android matching logic. The teacher stays offline, and the desktop joint tracker is a separate experiment. See [training, model export and code provenance](docs/method.md).
+**Mask distillation** uses SAM 2.1 Hiera-L offline to generate training masks for EdgeTAM. Of **21 recordings** (19 identical pairs and 2 controls), we used 17 for training and 4 for validation. The pepper-can test video was separate.
+
+| Stage | Code and purpose |
+| --- | --- |
+| Prepare video and labels | [extract_frames.py](extract_frames.py) samples video frames. [make_pseudo_labels.py](make_pseudo_labels.py) tracks each identity separately with the teacher and merges the masks. [check_labels.py](check_labels.py) flags suspect labels for review. |
+| Select weights | [edgetam.pt](models/edgetam.pt) contains the published weights. [edgetam_distilled.pt](models/edgetam_distilled.pt) contains our fine-tuned weights. Both use the [same architecture](models/edgetam.yaml). |
+| Track on PC | [patch_edgetam.py](patch_edgetam.py) fixes a tensor reshape for multi-object batches. [run_tracker.py](run_tracker.py) handles prompts, prunes old memory and optionally tracks the look-alike. |
+| Evaluate | [flag_swaps.py](flag_swaps.py) flags possible identity changes. [compare_variants.py](compare_variants.py) compares run summaries. [score.py](evaluation/score.py) checks predictions against manually marked boxes. |
+| Deploy on Android | [Export scripts](android/export/) convert the student to ONNX. [WholeObjectTracker.java](android/src/edu/umass/focuslocal/WholeObjectTracker.java) checks a local landmark and the full outline, hides uncertain matches and uses GrabCut to refine accepted outlines. |
+
+**Android deployment** combines the distilled student with local appearance matching in **Whole object** mode. The desktop Kalman tracker runs separately. See [training and deployment details](docs/method.md).
 
 ## What we measured
 
+### Early desktop experiments
+
+After occlusion, pretrained EdgeTAM followed the can at the original location, even with motion-guided mask selection and box prompts. SAM 2.1 Hiera-L followed the selected can through the swap. That observation led us to use it as the teacher.
+
+| Early PC experiment | Main finding |
+| --- | --- |
+| Full pepper-can video · 1,342 frames sampled at 15 Hz | Pretrained EdgeTAM produced an empty mask or a negative object score on **8.3% of frames**. The script flagged **8 possible swaps** for visual review. |
+| Joint tracking · 4 synthetic crossings on CPU | The tracker ended on the correct target in **3 of 4** scenarios. It followed the wrong object when the target passed behind its twin. |
+| Memory on a real clip · one vs. two objects | Tracking the look-alike increased total memory from **219 to 230 MB** (about 5%). Tracking state grew from 6.1 to 17.1 MB. |
+
 ### First swap in a held-out pepper-can video
 
-A **hit** means the predicted center falls inside a manually marked box for the original can. Each column covers five visible checkpoints in **one** exchange. A missing prediction counts as a miss. PC timings are from the original RTX 4070 Laptop GPU runs and exclude video export.
+We then examined the **first 20 seconds** of the same clip (301 PC frames). We scored five visible checkpoints before and five after one exchange. A hit means the predicted center fell inside the manually marked target box. Missing predictions count as misses. RTX 4070 Laptop GPU timings exclude video export.
 
 | Method | Before swap | After swap | PC ms/frame |
 | --- | ---: | ---: | ---: |
@@ -102,13 +117,30 @@ python patch_edgetam.py
 python evaluation/replay.py
 ```
 
-The replay runs five neural configurations and the grayscale baseline. It writes overlays, per-frame CSVs and timing logs under `results/pepper/`. Use a new output directory for each repeat. For a smaller test run `python evaluation/replay.py --variants distilled --out results/single`. See [how to use another video](evaluation/README.md#track-another-video).
+The replay runs five neural configurations and the grayscale baseline. It writes overlays, per-frame CSVs and timing logs under `results/pepper/`. Use a new output directory for each repeat. See [how to use another video](evaluation/README.md#track-another-video).
+
+<details>
+<summary>Run the PC tracker directly with one or two objects</summary>
+
+After setup, the commands below select the left can at pixel `(384, 350)` in the first extracted 1280 × 720 frame. For your own video, replace these values with the target's horizontal and vertical coordinates. Use an empty frame folder.
+
+```sh
+python extract_frames.py android/demo/pepper-cans.mp4 frames/clip 301 2
+python run_tracker.py frames/clip 384 350 results/single.mp4 --ckpt models/edgetam_distilled.pt
+python run_tracker.py frames/clip 384 350 results/joint.mp4 --ckpt models/edgetam_distilled.pt --auto-distractor --show-distractor
+```
+
+The first run tracks only the target. The second finds a look-alike automatically and shows it in blue alongside the red target. For the published baseline, change the single-target checkpoint to `models/edgetam.pt`.
+
+</details>
 
 ## References and credits
+
+Prasanna Sridhar's *STRIDE Research Writeup* (November 29, 2026, sections 3, 6 and 7) reports the early PC results and dataset split. The [evaluation records](evaluation/README.md) cover the later checkpoint comparisons and Android measurements.
 
 - Chong Zhou et al., [EdgeTAM](https://openaccess.thecvf.com/content/CVPR2025/html/Zhou_EdgeTAM_On-Device_Track_Anything_Model_CVPR_2025_paper.html), CVPR 2025. Student architecture and published baseline.
 - Nikhila Ravi et al., [SAM 2](https://proceedings.iclr.cc/paper_files/paper/2025/hash/45c1f6a8cbf2da59ebf2c802b4f742cd-Abstract-Conference.html), ICLR 2025. [SAM 2.1 teacher checkpoints](https://github.com/facebookresearch/sam2#download-checkpoints).
 - Cheng-Yen Yang et al., [SAMURAI](https://arxiv.org/abs/2411.11922), 2024. Motion-aware tracking reference.
 - Carsten Rother, Vladimir Kolmogorov and Andrew Blake, [GrabCut](https://doi.org/10.1145/1015706.1015720), 2004. Foreground refinement.
 
-This release combines [the team's desktop code and weights](https://github.com/mynamasp/stride/tree/386d45f8662207b99e2c75e2dc7a2b97544486e1) with [the Android contribution](https://github.com/lengyuely2/stride/tree/1e7eef76966de89553c10690ba01002ae012c09b/android). See [third-party notices](android/third_party/). The 21 original training videos and the cluster training launcher are outside this release.
+This release combines [the team's desktop code and weights](https://github.com/mynamasp/stride/tree/386d45f8662207b99e2c75e2dc7a2b97544486e1) with [the Android contribution](https://github.com/lengyuely2/stride/tree/1e7eef76966de89553c10690ba01002ae012c09b/android). See [third-party notices](android/third_party/). The original training and validation footage and the cluster training launcher are outside this release.
